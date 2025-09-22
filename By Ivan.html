@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column; /* Texto arriba, ramo abajo */
+      justify-content: flex-start; 
+      align-items: center;
+      background: radial-gradient(circle at center, #000 20%, #111 100%);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      position: relative;
+    }
+
+    /* Fondo animado estrellado */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: url("https://www.transparenttextures.com/patterns/stardust.png");
+      animation: moverEstrellas 40s linear infinite;
+      z-index: -1; /* 👉 detrás del contenido */
+      opacity: 0.3;
+    }
+
+    @keyframes moverEstrellas {
+      from { transform: translate(0,0); }
+      to   { transform: translate(-500px, -500px); }
+    }
+
+    /* Texto */
+    h1 {
+      margin: 50px 0 10px 0; /* 👉 menos espacio */
+      text-align: center;
+      font-size: 2.5rem;
+      color: #ffe066;
+      text-shadow: 0 0 10px #ffcc00, 0 0 20px #ff9900;
+      animation: brillar 2s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes brillar {
+      from { text-shadow: 0 0 5px #fff200; }
+      to   { text-shadow: 0 0 20px #ff6600; }
+    }
+
+    /* Contenedor del ramo */
+    .ramo {
+      margin-top: -220px; /* 👉 solo un poco de espacio, no exagerado */
+      animation: flotar 6s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .ramo img {
+      width: 400px; /* Tamaño del ramo */
+      filter: drop-shadow(0 0 25px #ffd700cc);
+      animation: aparecer 3s ease forwards, flotar 6s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+  </style>
+</head>
+<body>
+  <h1>💛 Los 2725 kilómetros de distancia no lo me iba a impedir 💛</h1>
+  <div class="ramo">
+    <img src="ramo.png" alt="Ramo de flores amarillas">
+  </div>
+</body>
+</html>
